@@ -1,0 +1,104 @@
+cmd_self_check#:#Verifica il login OpenID Connect
+cmd_test_send#:#Invia messaggio di prova
+err_client_secret_required#:#Inserire il client secret: non ne è ancora stato salvato uno
+err_invalid_token#:#Il token di sicurezza della richiesta manca o non è valido. Non è stato modificato nulla. Ricaricare la pagina e riprovare.
+err_oidc_client_incompatible#:#Il client OpenID Connect di questa versione di ILIAS non è compatibile con questa versione del plugin (%s). I login OpenID Connect vengono rifiutati finché ModernAuth non viene aggiornato.
+err_oidc_core_inactive#:#Il login OpenID Connect di ILIAS non è attivo. Attivarlo in Amministrazione > Autenticazione > OpenID Connect prima di abilitare questa opzione.
+err_oidc_core_not_configured#:#Le impostazioni OpenID Connect di ILIAS non hanno ancora un URL del provider o un ID client. Completarle in Amministrazione > Autenticazione > OpenID Connect prima di abilitare questo login.
+err_awp_refused#:#Riga %s: il parametro %s è impostato dal client stesso e non può essere elencato qui.
+err_wkp_duplicate#:#Riga %s: questo nome di parametro compare più di una volta.
+err_wkp_format#:#Riga %s: scrivere un parametro per riga nella forma nome=valore.
+err_wkp_key#:#Riga %s: il nome del parametro deve avere da 1 a 64 caratteri, solo lettere, cifre, trattino basso, punto o trattino.
+err_wkp_too_many#:#Sono ammessi al massimo %s parametri.
+err_wkp_value_chars#:#Riga %s: il valore contiene caratteri di controllo.
+err_wkp_value_empty#:#Riga %s: il valore non può essere vuoto.
+err_wkp_value_long#:#Riga %s: il valore è più lungo di 512 caratteri.
+field_client_id#:#ID client
+field_client_secret#:#Client secret
+field_client_secret_info#:#Lasciare invariato per mantenere il secret già salvato. Il valore viene cifrato a riposo e non viene più mostrato dopo il salvataggio.
+field_oidc_enabled#:#Intercetta il login OpenID Connect per i token firmati ECDSA
+field_oidc_enabled_info#:#Instrada l'elemento di login del login OpenID Connect di ILIAS attraverso questo plugin, così che vengano accettati gli ID token firmati con ES256, ES384 o ES512. Il login OpenID Connect di ILIAS resta attivo e si configura e attiva in Amministrazione > Autenticazione > OpenID Connect. Presso il provider di identità deve essere registrato l'URI di reindirizzamento di questo plugin, mostrato in quella schermata. Disattivato per impostazione predefinita.
+field_oidc_force_https#:#Forza https per l'URI di reindirizzamento
+field_oidc_force_https_info#:#Per i siti dietro un reverse proxy che termina il TLS, dove ILIAS non rileva https e costruisce l'URI di reindirizzamento con http. Con questa opzione l'URI di reindirizzamento inviato al provider di identità e mostrato dal plugin inizia con https. Nient'altro in ILIAS cambia: i cookie e tutti gli altri link mantengono lo schema rilevato da ILIAS. La correzione corretta sono le voci [https] auto_https_detect in ilias.ini.php, che la diagnosi del controllo mostra. Disattivata per impostazione predefinita.
+field_oidc_scope_client_id#:#Aggiungi l'ID client agli scope richiesti
+field_oidc_scope_client_id_info#:#Aggiunge l'ID client delle impostazioni OpenID Connect di ILIAS agli scope della richiesta di login, per provider come Azure AD B2C che lo richiedono per emettere un access token per l'applicazione stessa (l'ID token richiede solo openid). Le impostazioni di ILIAS non vengono modificate e un ID client già presente tra gli scope aggiuntivi non viene inviato due volte. Disattivato per impostazione predefinita.
+field_oidc_authorize_params#:#Parametri aggiuntivi di autorizzazione
+field_oidc_authorize_params_info#:#Parametri di query facoltativi aggiunti alla richiesta di autorizzazione, l'indirizzo a cui il browser viene inviato per il login, uno per riga nella forma nome=valore. Non vengono inviati con la richiesta di discovery. Esempio per Azure AD B2C: authLogin=lumo. I parametri impostati dal client stesso (client_id, redirect_uri, response_type, response_mode, scope, state, nonce, code_challenge, code_challenge_method) vengono rifiutati. Se il provider si aspetta il client ID tra gli scope, attivare l'opzione qui sotto.
+field_oidc_wellknown_params#:#Parametri aggiuntivi di discovery
+field_oidc_wellknown_params_info#:#Parametri di query facoltativi aggiunti alla richiesta di discovery del provider (l'indirizzo .well known/openid configuration), uno per riga nella forma nome=valore. Non vengono inviati con la richiesta di autorizzazione. Per Azure AD B2C non usare il nome p: inserire invece la policy nel percorso dell'URL del Provider. Se questo elenco non è mai stato salvato qui, i parametri di un plugin di supporto per Azure AD B2C vengono importati una sola volta.
+field_provider#:#Provider
+field_provider_info#:#Scegliere il provider OAuth2 con cui ILIAS si autentica per la posta in uscita. Lasciare l'impostazione su "Non configurato" per mantenere il plugin inattivo.
+field_sender_upn#:#Casella di posta mittente
+field_sender_upn_info#:#L'indirizzo della casella di posta con cui ILIAS si autentica e da cui invia i messaggi.
+field_tenant_id#:#ID tenant
+field_tenant_id_info#:#Il tenant Entra ID (Azure AD) che ospita la registrazione dell'app.
+form_title#:#Configurazione posta OAuth2
+https_fact_detected#:#ILIAS ha rilevato https per questa richiesta
+https_fact_forced#:#Https forzato da questo plugin
+https_fact_forwarded_proto#:#Header del protocollo inoltrato in questa richiesta
+https_fact_http_path#:#http_path in ilias.ini.php
+https_fact_ini_enabled#:#auto_https_detect_enabled in ilias.ini.php
+https_fact_ini_header_name#:#auto_https_detect_header_name in ilias.ini.php
+https_fact_ini_header_value#:#auto_https_detect_header_value in ilias.ini.php
+https_fact_redirect_uri#:#URI di reindirizzamento in uso
+https_fact_server_https#:#Variabile HTTPS del web server (ILIAS la imposta a on da solo quando riconosce l'header del proxy)
+https_ini_hint#:#Aggiungere queste voci a ilias.ini.php e verificare che il proxy invii l'header:
+https_no#:#No
+https_not_set#:#Non impostato
+https_title#:#Schema dell'URI di reindirizzamento
+https_verdict_forced#:#L'URI di reindirizzamento viene inviato con https perché questo plugin lo forza, mentre ILIAS stesso non rileva https. Tutto il resto di ILIAS costruisce ancora link http. La correzione corretta è in ilias.ini.php.
+https_verdict_forced_detected#:#L'URI di reindirizzamento viene inviato con https perché questo plugin lo forza. ILIAS rileva https da solo, quindi l'opzione non serve.
+https_verdict_header_ignored#:#Attenzione: la richiesta contiene un header del protocollo inoltrato che indica https, ma ILIAS non lo usa, quindi l'URI di reindirizzamento inizia con http. Attivare il rilevamento automatico in ilias.ini.php, con nome e valore dell'header, oppure forzare https con l'opzione di questo plugin.
+https_verdict_http_path#:#Attenzione: http_path in ilias.ini.php è https, ma ILIAS ha rilevato http per questa richiesta, quindi l'URI di reindirizzamento inizia con http. Probabilmente davanti al web server c'è un proxy che termina il TLS. Attivare il rilevamento automatico in ilias.ini.php, oppure forzare https con l'opzione di questo plugin.
+https_verdict_ok#:#ILIAS ha rilevato https, quindi l'URI di reindirizzamento inizia con https.
+https_verdict_warning#:#Attenzione: ILIAS non ha rilevato https, quindi l'URI di reindirizzamento inizia con http. Se il sito è servito in https dietro un reverse proxy, il provider di identità non accetterà questo indirizzo. Attivare il rilevamento automatico in ilias.ini.php, oppure forzare https con l'opzione di questo plugin.
+https_yes#:#Sì
+info_oidc_redirect_http#:#I dettagli sono nel controllo della configurazione di ModernAuth.
+info_oidc_redirect_uri#:#ModernAuth gestisce questo login per i token firmati ECDSA (ES256, ES384, ES512). Registrare presso il provider di identità questo URI di reindirizzamento, e solo questo: %s
+plugin_description#:#Autenticazione moderna per ILIAS: invio della posta con OAuth2 (XOAUTH2) e login OpenID Connect con token firmati ECDSA.
+plugin_title#:#ModernAuth
+provider_microsoft#:#Microsoft 365 / Exchange Online
+provider_none#:#Non configurato
+section_oidc#:#Login OpenID Connect (ECDSA)
+selfcheck_discovery_missing#:#Nella risposta del provider mancano: %s
+selfcheck_discovery_ok#:#Il provider risponde con issuer, endpoint di autorizzazione, endpoint dei token e indirizzo delle chiavi.
+selfcheck_interception_off#:#L'intercettazione del login è disattivata, quindi la pagina di login non viene verificata.
+selfcheck_jwks_empty#:#L'insieme di chiavi non contiene alcuna chiave.
+selfcheck_jwks_ok#:#L'insieme di chiavi contiene %s chiave/i.
+selfcheck_label_discovery#:#Discovery del provider
+selfcheck_label_jwks#:#Chiavi di firma
+selfcheck_label_login_element#:#Elemento di login
+selfcheck_label_login_link#:#Link di login
+selfcheck_label_login_no_core_link#:#Nessun link all'endpoint di ILIAS
+selfcheck_label_login_page#:#Pagina di login
+selfcheck_label_redirect_uri#:#URI di reindirizzamento da registrare presso il provider di identità
+selfcheck_login_element_missing#:#La pagina di login non mostra l'elemento di login OpenID Connect. Verificare che il login OpenID Connect di ILIAS sia attivo e che lo skin lo mostri.
+selfcheck_login_element_ok#:#La pagina di login mostra l'elemento di login OpenID Connect.
+selfcheck_login_link_ok#:#L'elemento punta all'endpoint di questo plugin.
+selfcheck_login_link_wrong#:#L'elemento non punta all'endpoint di questo plugin.
+selfcheck_login_no_core_link_found#:#Sulla pagina di login restano %s link all'endpoint di ILIAS. Uno skin può usare un proprio link: vedere il README.
+selfcheck_login_no_core_link_ok#:#Sulla pagina di login non resta alcun link all'endpoint di ILIAS.
+selfcheck_login_unreachable#:#Il server non è riuscito a leggere la propria pagina di login (%s).
+selfcheck_no_discovery#:#La richiesta di discovery non è riuscita.
+selfcheck_no_element#:#Non c'è alcun elemento di login da esaminare.
+selfcheck_no_provider#:#Le impostazioni di ILIAS non hanno un URL del provider.
+selfcheck_not_json#:#La risposta non è un oggetto JSON.
+selfcheck_redirect_note#:#Provider di identità come Azure AD B2C confrontano l'URI di reindirizzamento in modo esatto, percorso compreso.
+selfcheck_request_failed#:#La richiesta non è riuscita (%s).
+selfcheck_status_fail#:#ERRORE
+selfcheck_status_ok#:#OK
+selfcheck_status_unverifiable#:#NON VERIFICABILE
+selfcheck_title#:#Risultato della verifica
+tab_configure#:#Configurazione
+test_send_body#:#Questo è un messaggio di prova del plugin ModernAuth. Se è arrivato, il provider configurato funziona correttamente.
+test_send_external_off#:#L'invio di email esterne è disattivato, quindi non è stato inviato alcun messaggio di prova. Attivarlo in Amministrazione > Comunicazione > Configurazione posta > Impostazioni > Generale, "Email esterne".
+test_send_failure#:#Non è stato possibile inviare il messaggio di prova. Controllare il log della posta per i dettagli.
+test_send_failure_with_reason#:#Non è stato possibile inviare il messaggio di prova: %s
+test_send_no_recipient#:#L'account in uso non ha un indirizzo email registrato; il messaggio di prova non ha una destinazione.
+test_send_not_configured#:#Nessun provider è ancora configurato. Salvare prima una configurazione.
+test_send_subject#:#Messaggio di prova ModernAuth
+test_send_success#:#Messaggio di prova inviato a %s.
+warn_system_sender_mismatch#:#L'indirizzo mittente di sistema (%s) è diverso dalla casella di posta mittente configurata (%s). Alcuni provider rifiutano o contrassegnano come spam la posta inviata in questo modo: impostare il mittente di sistema sulla casella configurata in Amministrazione > Comunicazione > Configurazione posta > Impostazioni > Esterno, sezione "Email di sistema", campo "Email mittente (da)".
+warn_system_sender_not_set#:#Nessun indirizzo mittente di sistema è configurato. Alcuni provider contrassegnano come spam la posta inviata in questo modo: impostarlo sulla casella di posta mittente configurata (%s) in Amministrazione > Comunicazione > Configurazione posta > Impostazioni > Esterno, sezione "Email di sistema", campo "Email mittente (da)".
+warn_awp_prompt#:#Il parametro prompt viene salvato. Sostituisce l'impostazione del prompt di login della configurazione OpenID Connect di ILIAS, che è la sede preferibile.
+warn_wkp_policy_key#:#Il nome di parametro p viene salvato, ma per Azure AD B2C la policy va nel percorso dell'URL del Provider, non qui.

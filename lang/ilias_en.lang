@@ -1,0 +1,104 @@
+cmd_self_check#:#Check the OpenID Connect login
+cmd_test_send#:#Send test message
+err_client_secret_required#:#Enter the client secret; none is stored yet
+err_invalid_token#:#The security token of the request is missing or invalid. Nothing was changed. Reload the page and try again.
+err_oidc_client_incompatible#:#The OpenID Connect client of this ILIAS version is incompatible with this plugin version (%s). OpenID Connect logins are refused until ModernAuth is updated.
+err_oidc_core_inactive#:#The core OpenID Connect login is not active. Activate it under Administration > Authentication > OpenID Connect before enabling this option.
+err_oidc_core_not_configured#:#The core OpenID Connect settings have no provider URL or client ID yet. Complete them under Administration > Authentication > OpenID Connect before enabling this login.
+err_awp_refused#:#Line %s: the parameter %s is set by the client itself and cannot be listed here.
+err_wkp_duplicate#:#Line %s: this parameter name is listed more than once.
+err_wkp_format#:#Line %s: write one parameter per line as name=value.
+err_wkp_key#:#Line %s: the parameter name must be 1 to 64 characters, letters, digits, underscore, dot or hyphen only.
+err_wkp_too_many#:#At most %s parameters are allowed.
+err_wkp_value_chars#:#Line %s: the value contains control characters.
+err_wkp_value_empty#:#Line %s: the value must not be empty.
+err_wkp_value_long#:#Line %s: the value is longer than 512 characters.
+field_client_id#:#Client ID
+field_client_secret#:#Client secret
+field_client_secret_info#:#Leave unchanged to keep the secret already stored. The value is encrypted at rest and is never shown again once saved.
+field_oidc_enabled#:#Intercept OpenID Connect login for ECDSA signed tokens
+field_oidc_enabled_info#:#Routes the login element of the core OpenID Connect login through this plugin, so that ID tokens signed with ES256, ES384 or ES512 are accepted. The core OpenID Connect login stays active and is configured and activated under Administration > Authentication > OpenID Connect. The identity provider must have the redirect URI of this plugin registered; it is shown on that screen. Off by default.
+field_oidc_force_https#:#Force https for the redirect URI
+field_oidc_force_https_info#:#For sites behind a reverse proxy that terminates TLS, where ILIAS does not detect https and builds the redirect URI with http. With this option the redirect URI sent to the identity provider and shown by the plugin starts with https. Nothing else in ILIAS changes: cookies and all other links keep the scheme ILIAS detects. The proper fix is the [https] auto_https_detect entries in ilias.ini.php, which the diagnosis of the self check shows. Off by default.
+field_oidc_scope_client_id#:#Add the client id to the requested scopes
+field_oidc_scope_client_id_info#:#Adds the client id of the core OpenID Connect settings to the scopes of the login request, for providers such as Azure AD B2C that need it to issue an access token for the application itself (the ID token only needs openid). The core settings are not changed, and a client id already listed among the additional scopes is not sent twice. Off by default.
+field_oidc_authorize_params#:#Extra authorization parameters
+field_oidc_authorize_params_info#:#Optional query parameters added to the authorization request, the address the browser is sent to for the login, one per line as name=value. They are not sent with the discovery request. Example for Azure AD B2C: authLogin=lumo. The parameters the client sets itself (client_id, redirect_uri, response_type, response_mode, scope, state, nonce, code_challenge, code_challenge_method) are refused. If the provider expects the client id among the scopes, tick the option below.
+field_oidc_wellknown_params#:#Extra discovery parameters
+field_oidc_wellknown_params_info#:#Optional query parameters added to the discovery request of the provider (the .well known/openid configuration address), one per line as name=value. They are not sent with the authorization request. For Azure AD B2C do not use the name p: put the policy in the path of the Provider URL instead. If this list was never saved here, the parameters of an Azure AD B2C helper plugin are imported once.
+field_provider#:#Provider
+field_provider_info#:#Choose which OAuth2 provider ILIAS authenticates against for outgoing mail. Leave the setting on "Not configured" to keep the plugin inert.
+field_sender_upn#:#Sending mailbox
+field_sender_upn_info#:#The mailbox address ILIAS authenticates as and sends from.
+field_tenant_id#:#Tenant ID
+field_tenant_id_info#:#The Entra ID (Azure AD) tenant that hosts the app registration.
+form_title#:#OAuth2 mail configuration
+https_fact_detected#:#ILIAS detected https for this request
+https_fact_forced#:#Https forced by this plugin
+https_fact_forwarded_proto#:#Forwarded protocol header of this request
+https_fact_http_path#:#http_path in ilias.ini.php
+https_fact_ini_enabled#:#auto_https_detect_enabled in ilias.ini.php
+https_fact_ini_header_name#:#auto_https_detect_header_name in ilias.ini.php
+https_fact_ini_header_value#:#auto_https_detect_header_value in ilias.ini.php
+https_fact_redirect_uri#:#Redirect URI in use
+https_fact_server_https#:#HTTPS variable of the web server (ILIAS sets it to on itself when it recognises the proxy header)
+https_ini_hint#:#Add these entries to ilias.ini.php, and make sure the proxy sends the header:
+https_no#:#No
+https_not_set#:#Not set
+https_title#:#Scheme of the redirect URI
+https_verdict_forced#:#The redirect URI is sent with https because this plugin forces it, while ILIAS itself does not detect https. Everything else in ILIAS still builds http links. The proper fix is in ilias.ini.php.
+https_verdict_forced_detected#:#The redirect URI is sent with https because this plugin forces it. ILIAS detects https by itself, so the option is not needed.
+https_verdict_header_ignored#:#Warning: the request carries a forwarded protocol header saying https, but ILIAS does not use it, so the redirect URI starts with http. Enable the automatic detection in ilias.ini.php, with the name and value of the header, or force https with the option of this plugin.
+https_verdict_http_path#:#Warning: http_path in ilias.ini.php is https, but ILIAS detected http for this request, so the redirect URI starts with http. A TLS terminating proxy is likely in front of the web server. Enable the automatic detection in ilias.ini.php, or force https with the option of this plugin.
+https_verdict_ok#:#ILIAS detected https, so the redirect URI starts with https.
+https_verdict_warning#:#Warning: ILIAS did not detect https, so the redirect URI starts with http. If the site is served over https behind a reverse proxy, the identity provider will not accept this address. Enable the automatic detection in ilias.ini.php, or force https with the option of this plugin.
+https_yes#:#Yes
+info_oidc_redirect_http#:#Details are in the self check of the ModernAuth configuration.
+info_oidc_redirect_uri#:#ModernAuth handles this login for ECDSA signed tokens (ES256, ES384, ES512). Register this redirect URI at the identity provider, and only this one: %s
+plugin_description#:#Modern authentication for ILIAS: OAuth2 (XOAUTH2) mail transport and OpenID Connect login with ECDSA signed tokens.
+plugin_title#:#ModernAuth
+provider_microsoft#:#Microsoft 365 / Exchange Online
+provider_none#:#Not configured
+section_oidc#:#OpenID Connect login (ECDSA)
+selfcheck_discovery_missing#:#The provider answer lacks: %s
+selfcheck_discovery_ok#:#The provider answers with issuer, authorization endpoint, token endpoint and keys address.
+selfcheck_interception_off#:#The interception of the login is switched off, so the login page is not checked.
+selfcheck_jwks_empty#:#The key set holds no key.
+selfcheck_jwks_ok#:#The key set holds %s key(s).
+selfcheck_label_discovery#:#Provider discovery
+selfcheck_label_jwks#:#Signing keys
+selfcheck_label_login_element#:#Login element
+selfcheck_label_login_link#:#Login link
+selfcheck_label_login_no_core_link#:#No link to the core endpoint
+selfcheck_label_login_page#:#Login page
+selfcheck_label_redirect_uri#:#Redirect URI to register at the identity provider
+selfcheck_login_element_missing#:#The login page shows no OpenID Connect login element. Check that the core OpenID Connect login is active and that the skin renders it.
+selfcheck_login_element_ok#:#The login page shows the OpenID Connect login element.
+selfcheck_login_link_ok#:#The element points to the endpoint of this plugin.
+selfcheck_login_link_wrong#:#The element does not point to the endpoint of this plugin.
+selfcheck_login_no_core_link_found#:#%s link(s) to the core endpoint remain on the login page. A skin may use its own link; see the README.
+selfcheck_login_no_core_link_ok#:#No link to the core endpoint is left on the login page.
+selfcheck_login_unreachable#:#The server could not read its own login page (%s).
+selfcheck_no_discovery#:#The discovery request did not succeed.
+selfcheck_no_element#:#There is no login element to look at.
+selfcheck_no_provider#:#The core settings have no provider URL.
+selfcheck_not_json#:#The answer is not a JSON object.
+selfcheck_redirect_note#:#Identity providers such as Azure AD B2C match the redirect URI exactly, including the path.
+selfcheck_request_failed#:#The request failed (%s).
+selfcheck_status_fail#:#FAIL
+selfcheck_status_ok#:#OK
+selfcheck_status_unverifiable#:#NOT VERIFIABLE
+selfcheck_title#:#Result of the check
+tab_configure#:#Configuration
+test_send_body#:#This is a test message from the ModernAuth plugin. If it arrived, the configured provider is working.
+test_send_external_off#:#External e-mail is switched off, so no test message was sent. Switch it on under Administration > Communication > Mail > Settings > General, "External E-Mails".
+test_send_failure#:#The test message could not be sent. Check the mail log for details.
+test_send_failure_with_reason#:#The test message could not be sent: %s
+test_send_no_recipient#:#Your account has no email address on file; the test message has nowhere to go.
+test_send_not_configured#:#No provider is configured yet. Save a configuration first.
+test_send_subject#:#ModernAuth test message
+test_send_success#:#Test message sent to %s.
+warn_system_sender_mismatch#:#The mail system sender address (%s) differs from the configured sending mailbox (%s). Some providers reject or spam-flag mail sent this way; set the system sender to the configured mailbox under Administration > Communication > Mail > Settings > External, section "System E-Mails", field "Sender E-Mail (From)".
+warn_system_sender_not_set#:#No mail system sender address is configured. Some providers spam-flag mail sent this way; set it to the configured sending mailbox (%s) under Administration > Communication > Mail > Settings > External, section "System E-Mails", field "Sender E-Mail (From)".
+warn_awp_prompt#:#The parameter prompt is saved. It overrides the login prompt setting of the ILIAS OpenID Connect configuration, which is the preferred place for it.
+warn_wkp_policy_key#:#The parameter name p is saved, but for Azure AD B2C the policy belongs in the path of the Provider URL, not here.
